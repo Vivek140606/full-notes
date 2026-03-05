@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Notes Generator - Generate Notes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">🔎 AI Notes Generator</div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}" class="btn">🏠 Home</a>
+        <a href="{{ url_for('notes') }}" class="btn active">📝 Generate Notes</a>
+    </div>
+</nav>
+
+<!-- MAIN CARD -->
+<div class="main-card">
+    <!-- TEXT INPUT -->
+    <textarea id="notes-textarea" placeholder="Paste your text here..."></textarea>
+
+    <!-- BUTTON -->
+    <button class="generate-btn" onclick="generateNotes()">Generate Notes</button>
+
+    <!-- RESULT AREA -->
+    <div class="result-box" id="result-box">
+        <h2>Generated Notes</h2>
+        <p id="result-text">No notes generated yet.</p>
+    </div>
+
+    <!-- TAGS -->
+    <div class="tags">
+        <span>Summarization</span>
+        <span>AI</span>
+        <span>Notes</span>
+        <span>Text Processing</span>
+        <span>✔ NLP</span>
+        <span>Study</span>
+    </div>
+</div>
+
+<script>
+// Load stored text from homepage if available
+window.addEventListener('DOMContentLoaded', function() {
+    const storedText = localStorage.getItem('notesText');
+    if (storedText) {
+        document.getElementById('notes-textarea').value = storedText;
+    }
+});
+
+// Generate notes function (placeholder - will be connected to AI backend)
+function generateNotes() {
+    const text = document.getElementById('notes-textarea').value.trim();
+    const resultBox = document.getElementById('result-box');
+    const resultText = document.getElementById('result-text');
+    
+    if (!text) {
+        alert('Please enter some text to generate notes from.');
+        return;
+    }
+    
+    // Show loading state
+    resultText.innerHTML = 'Generating notes... Please wait.';
+    resultBox.style.borderColor = '#4a7dff';
+    
+    // Simulate API call (replace with actual AI backend call)
+    setTimeout(() => {
+        // Placeholder response
+        resultText.innerHTML = 'Notes generation feature will be connected to AI backend. Your text: ' + text.substring(0, 100) + '...';
+        resultBox.style.borderColor = '#cbd5ff';
+    }, 1500);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Notes Generator - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">
+        🔍 AI Notes Generator
+    </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}" class="btn">🏠 Home</a>
+        <a href="{{ url_for('notes') }}" class="btn">📝 Generate Notes</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-left">
+        <h1>AI Notes Generator<br><span class="subtitle">from Text</span></h1>
+
+        <p>
+            Quickly generate concise notes from longer text<br>
+            using AI.
+        </p>
+
+        <div class="input-card">
+            <textarea id="quick-input" placeholder="Paste your text here..."></textarea>
+            <button onclick="window.location.href='{{ url_for('notes') }}'" class="hero-btn">Generate Notes</button>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <img src="{{ url_for('static', filename='hero.png') }}" alt="AI Notes Generator" onerror="this.style.display='none'">
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="feature">
+        <div class="feature-icon">🎓</div>
+        <div class="feature-text">Ideal for Students</div>
+    </div>
+    <div class="feature">
+        <div class="feature-icon">⏱</div>
+        <div class="feature-text">Saves Time</div>
+    </div>
+    <div class="feature">
+        <div class="feature-icon">📄</div>
+        <div class="feature-text">Summarizes Documents</div>
+    </div>
+</section>
+
+<script>
+// Store text in localStorage when user types, so it can be retrieved on notes page
+document.getElementById('quick-input').addEventListener('input', function(e) {
+    localStorage.setItem('notesText', e.target.value);
+});
+
+// If there's stored text, load it
+window.addEventListener('DOMContentLoaded', function() {
+    const storedText = localStorage.getItem('notesText');
+    if (storedText) {
+        document.getElementById('quick-input').value = storedText;
+    }
+});
+</script>
+
+</body>
+</html>
